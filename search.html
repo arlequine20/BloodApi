@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Search Donor</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f8;
+text-align:center;
+}
+
+.container{
+width:70%;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+input{
+padding:10px;
+width:200px;
+margin:10px;
+}
+
+button{
+padding:10px 20px;
+background:#8E66EF;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:#8E66EF;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+background:#f1f1f1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Search Blood Donor</h2>
+
+<input type="text" id="blood" placeholder="Enter Blood Type (O+, A+, B+)">
+
+<button onclick="searchDonor()">Search</button>
+
+<table id="table">
+
+<tr>
+<th>Name</th>
+<th>Blood</th>
+<th>City</th>
+<th>Phone</th>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function searchDonor(){
+
+let blood=document.getElementById("blood").value;
+
+fetch("http://localhost/blood_api/donors.php?blood_type="+encodeURIComponent(blood))
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let table=document.getElementById("table");
+
+table.innerHTML="<tr><th>Name</th><th>Blood</th><th>City</th><th>Phone</th></tr>";
+
+if(!data.data || data.data.length===0){
+alert("No donor found");
+return;
+}
+
+data.data.forEach(d=>{
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=d.name;
+row.insertCell(1).innerHTML=d.blood_type;
+row.insertCell(2).innerHTML=d.city;
+row.insertCell(3).innerHTML=d.phone;
+
+});
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
